@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Menu extends Model
 {
     protected $fillable = [
+        'code',
         'name',
         'category',
         'price',
@@ -45,7 +46,7 @@ class Menu extends Model
     // Cek apakah bahan cukup untuk 1 porsi (Butir Wajib 5 - Otomatis Habis)
     public function isAvailable(): bool
     {
-        if (!$this->is_active || $this->recipeItems->isEmpty()) {
+        if (! $this->is_active || $this->recipeItems->isEmpty()) {
             return false;
         }
 

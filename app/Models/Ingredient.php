@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Ingredient extends Model
 {
     protected $fillable = [
+        'code',
         'name',
         'name_key',
         'unit',

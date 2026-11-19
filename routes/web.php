@@ -1,9 +1,10 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\DataAwalImportController;
 use App\Http\Controllers\KasirController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ManajerController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -47,7 +48,9 @@ Route::middleware(['auth'])->prefix('kasir')->name('kasir.')->group(function () 
 // Rute Khusus Manajer (Dilindungi Middleware Auth)
 Route::middleware(['auth'])->prefix('manajer')->name('manajer.')->group(function () {
     Route::get('/dashboard', [ManajerController::class, 'dashboard'])->name('dashboard');
-    
+    Route::get('/data-awal', [DataAwalImportController::class, 'index'])->name('data-awal');
+    Route::post('/data-awal', [DataAwalImportController::class, 'store'])->name('data-awal.import');
+
     // Kelola Bahan
     Route::get('/bahan', [ManajerController::class, 'ingredients'])->name('ingredients');
     Route::post('/bahan', [ManajerController::class, 'storeIngredient'])->name('ingredients.store');
@@ -68,6 +71,5 @@ Route::middleware(['auth'])->prefix('manajer')->name('manajer.')->group(function
     // Laporan Penjualan & Margin (UC13 & UC14)
     Route::get('/laporan', [ManajerController::class, 'reports'])->name('reports');
 });
-
 
 require __DIR__.'/auth.php';

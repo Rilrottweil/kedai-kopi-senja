@@ -9,19 +9,15 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+   public function up(): void
     {
-       Schema::create('menus', function (Blueprint $table) {
+    Schema::create('kategori_menus', function (Blueprint $table) {
         $table->id();
-        $table->string('name');
-        $table->string('category');
-        $table->unsignedInteger('price');
-        $table->boolean('is_active')->default(true);
+        $table->string('kode_kategori')->unique();
+        $table->string('nama_kategori');
         $table->timestamps();
-        });
-        
+    });
     }
-
     /**
      * Reverse the migrations.
      */
